@@ -1,8 +1,8 @@
 **Submission Header:** Problem 4 – AI Voice Agent Safety & Invariant Verification
 **Candidate Name:** Vaiebhav Vats
-**Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | <ROLL_NUMBER>
-**GitHub Repository Link:** <REPO_URL>
-**Target Commit Hash:** <COMMIT_SHA>
+**Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | 23BRS1173
+**GitHub Repository Link:** https://github.com/vaiebhavvats16/yubi-challenge-voiceguard
+**Target Commit Hash:** 089964d54f1deb4c3a2a3b7b4d64da95b1d2d0e3
 
 ## 1. Problem Definition
 Every call must be audited for PII leakage, credential phishing, threats, misleading promises, calling hours, DNC, AI/recording disclosure, opt-out, escalation and third-party disclosure. Continuous auditing also means watching the agent *fleet*, so a bad model version is caught as it rolls out.
