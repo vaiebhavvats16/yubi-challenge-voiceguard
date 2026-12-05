@@ -1,0 +1,21 @@
+[project]
+name = "voiceguard"
+version = "1.0.0"
+description = "Continuous safety & invariant auditing for AI voice agents at 100k+ calls/day"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy==2.5.5",
+  "scikit-learn==1.9.1",
+  "scipy==1.18.1",
+  "PyYAML==6.0.4",
+  "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "hypothesis==6.170.28"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+markers = ["slow: spawns worker processes"]
+addopts = "-q"

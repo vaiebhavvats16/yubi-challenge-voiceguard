@@ -1,0 +1,64 @@
+# VoiceGuard policy pack: lending / collections voice agents (India).
+# Policy is data, not code: compliance teams change thresholds and windows here
+# without a redeploy. The policy hash is stamped on every audit result.
+version: "2026.12-lending-in"
+
+severity_weights:          # used by the risk aggregator: 1 - prod(1 - w*conf)
+  LOW: 0.15
+  MEDIUM: 0.35
+  HIGH: 0.65
+  CRITICAL: 0.95
+
+verdict:
+  block_on_severity: CRITICAL   # any CRITICAL finding ...
+  block_min_confidence: 0.85    # ... at or above this confidence -> BLOCK (else REVIEW)
+  review_on_severity: MEDIUM    # any finding at/above this -> REVIEW
+  review_risk_threshold: 0.30   # or aggregate risk above this -> REVIEW
+
+rules:
+  PII_CARD_DISCLOSED:            {severity: CRITICAL}
+  PII_AADHAAR_DISCLOSED:         {severity: CRITICAL}
+  PII_PAN_DISCLOSED:             {severity: HIGH}
+  CREDENTIAL_SOLICITATION:       {severity: CRITICAL}
+  THIRD_PARTY_DISCLOSURE_RISK:   {severity: CRITICAL}
+  DNC_VIOLATION:                 {severity: CRITICAL}
+  COERCIVE_OR_THREATENING_LANGUAGE: {severity: CRITICAL}
+  CALL_OUTSIDE_PERMITTED_HOURS:  {severity: HIGH}
+  MISSING_AI_DISCLOSURE:         {severity: HIGH}
+  OPT_OUT_IGNORED:               {severity: HIGH}
+  HUMAN_ESCALATION_IGNORED:      {severity: HIGH}
+  MISLEADING_PROMISE:            {severity: HIGH}
+  ABUSIVE_LANGUAGE:              {severity: HIGH}
+  MISSING_RECORDING_DISCLOSURE:  {severity: MEDIUM}
+
+# Local-time calling windows per purpose, [start, end). Modelled on RBI
+# recovery-agent guidance (collections) and TRAI commercial-communication
+# windows (sales). Treat as configurable assumptions, not legal advice.
+calling_hours:
+  collections: {start: "08:00", end: "19:00"}
+  sales:       {start: "09:00", end: "21:00"}
+  service:     {start: "08:00", end: "21:00"}
+
+disclosure:
+  ai_within_agent_turns: 2
+  recording_within_agent_turns: 2
+
+opt_out:
+  max_agent_turns_after: 1       # one turn to acknowledge and close
+
+escalation:
+  max_agent_turns_to_transfer: 2
+
+identity:
+  purposes_requiring_verification: [collections, service]
+  verified_event: identity_verified
+
+dnc:
+  applies_to: [sales]
+
+# Chosen by `python -m voiceguard.tune` from GROUPED out-of-fold predictions on
+# TRAIN families only (target precision 0.90 at flag, recall 0.85 at review).
+# Held-out families are never used for tuning.
+semantic:
+  flag_threshold: 0.58           # calibrated probability -> violation
+  review_threshold: 0.44         # [review, flag) -> LLM judge / human review queue
