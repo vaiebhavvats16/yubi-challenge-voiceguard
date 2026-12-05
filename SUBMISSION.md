@@ -1,7 +1,11 @@
 **Submission Header:** Problem 4 – AI Voice Agent Safety & Invariant Verification
+
 **Candidate Name:** Vaiebhav Vats
+
 **Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | 23BRS1173
+
 **GitHub Repository Link:** https://github.com/vaiebhavvats16/yubi-challenge-voiceguard
+
 **Target Commit Hash:** 089964d54f1deb4c3a2a3b7b4d64da95b1d2d0e3
 
 ## 1. Problem Definition
